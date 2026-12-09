@@ -1435,14 +1435,14 @@ GLFWbool _glfwWindowHoveredCocoa(_GLFWwindow* window)
 
     const NSPoint point = [NSEvent mouseLocation];
 
-    if ([NSWindow windowNumberAtPoint:point belowWindowWithWindowNumber:0] !=
-        [window->ns.object windowNumber])
+    if (!NSMouseInRect(point,
+        [window->ns.object convertRectToScreen:[window->ns.view frame]], NO))
     {
         return GLFW_FALSE;
     }
 
-    return NSMouseInRect(point,
-        [window->ns.object convertRectToScreen:[window->ns.view frame]], NO);
+    return [NSWindow windowNumberAtPoint:point belowWindowWithWindowNumber:0] ==
+           [window->ns.object windowNumber];
 
     } // autoreleasepool
 }
